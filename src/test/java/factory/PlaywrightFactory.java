@@ -1,5 +1,9 @@
 package factory;
 import com.microsoft.playwright.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 public class PlaywrightFactory {
 
 
@@ -34,11 +38,20 @@ public class PlaywrightFactory {
             }
 
             context = browser.newContext();
+            context.tracing().start(
+                    new Tracing.StartOptions()
+                            .setScreenshots(true)
+                            .setSnapshots(true)
+                            .setSources(true));
             page = context.newPage();
 
             return page;
         }
-
+    public void stopTracing(Path tracePath) throws IOException {
+        Files.createDirectories(tracePath.getParent());
+        context.tracing().stop(
+                new Tracing.StopOptions().setPath(tracePath));
+    }
         public Page getPage() {
             return page;
         }

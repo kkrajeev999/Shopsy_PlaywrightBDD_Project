@@ -5,12 +5,22 @@ import factory.PlaywrightFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.Properties;
+import org.testng.asserts.SoftAssert;
+import io.cucumber.java.Scenario;
+
 
 public class TestContext {
 
     private final PlaywrightFactory playwrightFactory = new PlaywrightFactory();
     private final Properties configProperties = new Properties();
+    private Scenario scenario;
+
+    private final SoftAssert softAssert =
+            new FailureScreenshotSoftAssert(
+                    this::getPage,
+                    () -> scenario);
 
     public TestContext() {
         try (InputStream inputStream =
@@ -32,7 +42,11 @@ public class TestContext {
     }
 
     public Page getPage() {
+
+
         return playwrightFactory.getPage();
+
+
     }
 
     public String getBaseUrl() {
@@ -48,4 +62,23 @@ public class TestContext {
     public void closeBrowser() {
         playwrightFactory.closeBrowser();
     }
-}
+
+    public void setScenario(Scenario scenario) {
+        this.scenario = scenario;
+    }
+
+    public void stopTracing(Path tracePath) throws IOException {
+        playwrightFactory.stopTracing(tracePath);
+    }
+
+    public void assertAll() {
+        softAssert.assertAll();
+    }
+
+
+
+    public SoftAssert getSoftAssert() {
+        return softAssert;
+    }
+    }
+

@@ -9,7 +9,6 @@ import io.cucumber.testng.CucumberOptions;
          glue = {"stepdefinitions", "hooks"},
          plugin = {"pretty", "html:target/cucumber-reports.html"},
          tags = "@SmokeTest",
-
         monochrome = true)
         public class TestRunners extends AbstractTestNGCucumberTests {
 

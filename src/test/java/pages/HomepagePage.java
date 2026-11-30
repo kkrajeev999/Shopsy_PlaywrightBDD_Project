@@ -17,16 +17,13 @@ public class HomepagePage {
     private String aboutfooterContactus = "a[aria-label='Contact Us']";
     private String aboutfooterCareer = "a[aria-label='Careers']";
 
-
-
-
     public HomepagePage(Page page) {
         this.page = page;
     }
 
-
     public boolean clickLogo() {
         Locator logoLocator = page.locator(homepagelogo);
+        System.out.println("The Title of the Page is " +page.title());
         //String logotext = logoLocator.textContent();
        //System.out.println("Logo Text: " + logotext);
         logoLocator.isEnabled();
@@ -44,7 +41,7 @@ public class HomepagePage {
 
         page.waitForTimeout(1000);
         Locator locatorlogo = page.locator(homepagelogo);
-        System.out.println("current usrl" + page.url());
+        System.out.println("current URL " + page.url());
         System.out.println("Locator count " + locatorlogo.count());
         return locatorlogo.isVisible();
     }
@@ -66,7 +63,6 @@ public class HomepagePage {
         Locator loginbuttonLocator = page.getByText(loginbutton);
         loginbuttonLocator.click();
         return loginbuttonLocator;
-
     }
 
     public String SearchBoxPlaceholder() {

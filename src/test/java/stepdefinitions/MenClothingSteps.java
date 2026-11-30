@@ -7,163 +7,144 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
+import pages.MenClothingPage;
 import pages.WomenClothingPage;
 
 import java.util.List;
 
-public class WomentClothingSteps {
+public class MenClothingSteps {
 
 
            private final TestContext testContext;
-           private final WomenClothingPage womentClothingPage;
+           private final MenClothingPage menClothingPage;
            SoftAssert softAssert = new SoftAssert();
 
-           public WomentClothingSteps(TestContext testContext) {
+           public MenClothingSteps(TestContext testContext) {
                this.testContext = testContext;
-               this.womentClothingPage = new WomenClothingPage(testContext.getPage());
+               this.menClothingPage = new MenClothingPage(testContext.getPage());
            }
 
-    @Given("User is on Women Clothing Page")
-    public void user_is_on_women_clothing_page()
+    @Given("User is on Men Clothing Page")
+    public void User_is_on_Men_Clothing_Page()
     {
         testContext.getPage().navigate(testContext.getBaseUrl());
-        System.out.println("User is on Women Clothing Page");
+        System.out.println("User is on Men Clothing Page");
 
     }
 
-    @When("User check the Women Clothing features")
-    public void user_check_the_women_clothing_page_features() {
+    @When("User check the Men Clothing features")
+    public void User_check_the_Men_Clothing_features() {
         System.out.println("User check the Women Clothing Page features");
     };
-    @Then("User check the Women Clothing HeadingText")
-    public void User_check_the_Women_Clothing_HeadingText() {
+
+    @Then("User check the Men Clothing HeadingText")
+    public void User_check_the_Men_Clothing_HeadingText() {
         System.out.println("User check the Women Clothing HeadingText");
-        womentClothingPage.womenClothingLinkText();
-        Assert.assertEquals(womentClothingPage.womenClothingLinkText().textContent(), "Women Clothing" , "Women's Clothing Heading Text does not match.");
+        menClothingPage.menClothingLinkText();
+        Assert.assertEquals(menClothingPage.menClothingLinkText().textContent(), "Men Clothing" , "Men's Clothing Heading Text does not match.");
 
 }
-    @Then("User check the Women Ethnic Clothing ItemList")
-    public void User_check_the_Women_Ethnic_Clothing_ItemList() {
-        System.out.println("User check the Women Ethnic Clothing ItemList");
-        womentClothingPage.WomenEthinicWearDetails();
+    @Then("User check the Men Ethnic Clothing ItemList")
+    public void User_check_the_Men_Ethnic_Clothing_ItemList() {
+        System.out.println("User check the Men Ethnic Clothing ItemList");
+        menClothingPage.MenEthinicWearDetails();
 
-        List<String> expectedWomentClothingItems = List.of(
-                "Sarees",
-                "Lehenga Cholis",
-                "Blouses",
-                "Dupattas",
-                "Patiala Salwar",
+        List<String> expectedMenClothingItems = List.of(
+                "Sherwani",
+                "Dhotis",
                 "Kurtas",
-                "Sharara Pants",
-                "Ethnic Sets",
-                "Petticoats",
-                "Leggings",
-                "Dhoti",
-                "Jeggingsa"
-                /*
-                ,
-                "Innerwear",
-                "Bras",
-                "Camisoles",
-                "Lingerie Sets",
-                "Shapewear",
-                "Thermals",
-                "Panties",
-                "Tights",
-                "All Innerwear",
-                "Loungewear & Activewear",
-                "Nightdress",
-                "Swimsuits",
-                "Tracksuits",
-                "Night Suits",
-                "Bathrobes"*/
+                "Harem Pants",
+                "Ethnic Bottom",
+                "All Ethnic Wear"
         );
-                List<String> actualWomentEthnicWearDetails = womentClothingPage.WomenEthinicWearDetails();
+                List<String> actualWomentEthnicWearDetails = menClothingPage.MenEthinicWearDetails();
 
                 //Assert.assertEquals(actualWomentEthnicWearDetails , expectedWomentClothingItems , "Ethnic Wear Items are not matching the list");
-        testContext.getSoftAssert().assertEquals(actualWomentEthnicWearDetails , expectedWomentClothingItems , "Ethnic Wear Items are not matching the list");
+        testContext.getSoftAssert().assertEquals(actualWomentEthnicWearDetails , expectedMenClothingItems , "Ethnic Wear Items are not matching the list");
 
 
     }
-            @Then("User check the Women Western Wear Clothing ItemList")
-            public void User_check_the_Women_Western_Clothing_ItemList() {
+            @Then("User check the Men Western Wear Clothing ItemList")
+            public void User_check_the_Men_Western_Wear_Clothing_ItemList() {
                 //System.out.println("User check the Women Western Clothing ItemList");
 
-                    womentClothingPage.WomentWesternWearDetails();
-                    List<String> expectedWomentWesterwearItems = List.of(
-                            "Skirts",
-                            "Waistcoats",
+                    menClothingPage.menWesternWearDetails();
+                    List<String> expectedMenWesternWearItems = List.of(
+                            "Jeansa",
                             "T-Shirts",
-                            "Shirts",
-                            "Jeans",
+                            "Jackets",
+                            "Sweatshirts",
+                            "Shrugs",
                             "Shorts",
-                            "Top",
-                            "Trousers",
-                            "Jumpsuits",
-                            "Gowns",
-                            "Dungarees",
-                            "Dressesa"
+                            "Cargo Pants",
+                            "Co-ord Sets",
+                            "Topwear",
+                            "Sweaters"
                     );
 
-                    List<String> actualWomentWesternWearDetails = womentClothingPage.WomentWesternWearDetails();
+                    List<String> actualMenWesternWearDetails = menClothingPage.menWesternWearDetails();
                     //Assert.assertEquals(actualWomentWesternWearDetails , expectedWomentWesterwearItems , "Western Items Wear Not matching the list");
-                testContext.getSoftAssert().assertEquals(actualWomentWesternWearDetails , expectedWomentWesterwearItems , "Western Items Wear Not matching the list");
+                testContext.getSoftAssert().assertEquals(actualMenWesternWearDetails , expectedMenWesternWearItems , "Western Items Wear Not matching the list");
 
     }
 
 
-            @Then("User check the Women Winter Wear Clothing ItemList")
-            public void User_check_the_Women_Western_Wear_Clothing_ItemList(){
+            @Then("User check the Men Formal Wear Clothing ItemList")
+            public void User_check_the_Men_Formal_Wear_Clothing_ItemList(){
 
-                womentClothingPage.WomentWinterwearDetails();
-                List<String> expectedWomentWinterwearItems = List.of(
-                        "Jackets",
-                        "Ponchos",
-                        "Sweaters",
-                        "Shrugs"
-                        ,"Sweatshirtsa"
+                menClothingPage.MenFormalWearDetails();
+                List<String> expectedMenFormalwearItems = List.of(
+                        "Shirtsa",
+                        "Blazers",
+                        "Waistcoats",
+                        "Trousers",
+                        "Suits",
+                        "Formal Shirts"
                 );
 
-                List<String> actualWomentWinterWearDetails = womentClothingPage.WomentWinterwearDetails();
+                List<String> actualmenWinterWearDetails = menClothingPage.MenFormalWearDetails();
                 //Assert.assertEquals(actualWomentWinterWearDetails , expectedWomentWinterwearItems , "Winter Wear ItemsNot matching the list");
-                testContext.getSoftAssert().assertEquals(actualWomentWinterWearDetails , expectedWomentWinterwearItems , "Winter Wear ItemsNot matching the list");
+                testContext.getSoftAssert().assertEquals(actualmenWinterWearDetails , expectedMenFormalwearItems , "Winter Wear ItemsNot matching the list");
 
 
     }
-            @Then("User check the Women Inner Wear Clothing ItemList")
-            public void User_check_the_Women_Inner_Wear_Clothing_ItemList(){
-                womentClothingPage.WomenInnerWearDetails();
-                List<String> expectedWomentInnerwearItems = List.of(
-                        "Bras",
-                        "Camisoles",
-                        "Lingerie Sets",
-                        "Shapewear",
+            @Then("User check the Men Inner Wear Clothing ItemList")
+            public void User_check_the_Men_Inner_Wear_Clothing_ItemList(){
+                menClothingPage.MenInnerWearDetails();
+                List<String> expectedMenInnerwearItems = List.of(
+                        "Vests",
+                        "Underwear",
+                        "Lungis",
+                        "Night Suits",
+                        "Bandana",
                         "Thermals",
-                        "Panties",
-                        "Tights"
-                        ,"All Innerweara"
+                        "Innerwear",
+                        "Boxers",
+                        "Tights",
+                        "Bodyshaper"
                 );
 
-                List<String> actualWomentInnerWearDetails = womentClothingPage.WomenInnerWearDetails();
-                //Assert.assertEquals(actualWomentInnerWearDetails , expectedWomentInnerwearItems , "Inner Wear Items Not matching the list");
-                testContext.getSoftAssert().assertEquals(actualWomentInnerWearDetails , expectedWomentInnerwearItems , "Inner Wear Items Not matching the list");
+                List<String> actualMenInnerWearDetails = menClothingPage.MenInnerWearDetails();
+                //Assert.assertEquals(actualMenInnerWearDetails , expectedMenInnerwearItems , "Inner Wear Items Not matching the list");
+                testContext.getSoftAssert().assertEquals(actualMenInnerWearDetails , expectedMenInnerwearItems , "Inner Wear Items Not matching the list");
 
             }
 
-            @Then("User check the Women Lounge Wear And Active Wear Clothing ItemList")
-            public void User_check_the_Women_Lounge_Wear_And_Active_Wear_Clothing_ItemList(){
-                womentClothingPage.WomenLoungeAndActiveWearDetails();
-                List<String> expectedWomentLoungeAndActivewearItems = List.of(
-                        "Nightdress",
-                        "Swimsuits",
+            @Then("User check the Men Lounge Wear Active and more Clothing ItemList")
+            public void User_check_the_Men_Lounge_Wear_And_Active_Wear_Clothing_ItemList(){
+                menClothingPage.MenLoungeAndActiveWearDetails();
+                List<String> expectedMenLoungeAndActivewearItems = List.of(
+                        "Track Pant",
                         "Tracksuits",
-                        "Night Suits"
-                        ,"Bathrobesa"
+                        "Swimming Costume",
+                        "Bathrobes",
+                        "Winter Wear",
+                        "Gloves"
                 );
 
-                List<String> actualWomentLoungeAndActiveWearDetails = womentClothingPage.WomenLoungeAndActiveWearDetails();
+                List<String> actualMenLoungeAndActiveWearDetails = menClothingPage.MenLoungeAndActiveWearDetails();
                 //Assert.assertEquals(actualWomentLoungeAndActiveWearDetails , expectedWomentLoungeAndActivewearItems , "Lounge and Active Wear Not matching the list");
-                testContext.getSoftAssert().assertEquals(actualWomentLoungeAndActiveWearDetails , expectedWomentLoungeAndActivewearItems , "Lounge and Active Wear Not matching the list");
+                testContext.getSoftAssert().assertEquals(actualMenLoungeAndActiveWearDetails , expectedMenLoungeAndActivewearItems , "Lounge and Active Wear Not matching the list");
 
     }
 }

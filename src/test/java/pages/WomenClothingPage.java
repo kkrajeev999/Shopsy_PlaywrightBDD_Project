@@ -19,7 +19,6 @@ public class WomenClothingPage {
 
 
     private Locator WomenClothingLink;
-
     public WomenClothingPage(Page page) {
         this.page = page;
     }
@@ -37,16 +36,83 @@ public class WomenClothingPage {
         womenClothingLinkText().hover();
 
         Locator ethnicWearLocator = page.locator(Women_EthnicWear);
-        Locator clothingItems = ethnicWearLocator.locator("a");
-        System.out.println(clothingItems.count());
+        Locator ethnicclothingItems = ethnicWearLocator.locator("a");
+        System.out.println("ethnic wear count is " + ethnicclothingItems.count());
 
-         List<String> actualItems = new ArrayList<>();
+         List<String> ethnicactualItems = new ArrayList<>();
 
-         for(int i=0; i<clothingItems.count(); i++){
-             String itemText = clothingItems.nth(i).innerText();
-             actualItems.add(itemText);
+         for(int i=0; i<ethnicclothingItems.count(); i++){
+             String itemText = ethnicclothingItems.nth(i).innerText();
+             ethnicactualItems.add(itemText);
              //System.out.println(itemText);
          }
-         return actualItems;
+         return ethnicactualItems;
     }
+
+        public List<String> WomentWesternWearDetails() {
+            womenClothingLinkText().hover();
+            Locator westernWear = page.locator(Women_WesternWear);
+            Locator westernWearList = westernWear.locator("a");
+            System.out.println("Western Wear count is " + westernWearList.count());
+
+            List<String> westernactualItems = new ArrayList<>();
+
+            for(int i=0; i<westernWearList.count(); i++){
+                String westernEachItemtext = westernWearList.nth(i).innerText();
+                westernactualItems.add(westernEachItemtext);
+
+            }
+
+            return westernactualItems;
+        }
+
+            public List<String> WomentWinterwearDetails(){
+                womenClothingLinkText().hover();
+                Locator winterWear = page.locator(Women_WinterWear);
+                Locator winterWearList = winterWear.locator("a");
+                System.out.println("Winter Wear count is " + winterWearList.count());
+
+                List<String> winterwearActualItems = new ArrayList<>();
+                for(int i=0; i<winterWearList.count();i++){
+                    String winterWearEachItemtext = winterWearList.nth(i).innerText();
+                    winterwearActualItems.add(winterWearEachItemtext);
+                }
+                return winterwearActualItems;
+            }
+
+            public List<String> WomenInnerWearDetails() {
+
+                womenClothingLinkText().hover();
+                Locator innerWear = page.locator(Women_InnerWear);
+                Locator innerWearList = innerWear.locator("a");
+                System.out.println("Inner Wear count is " + innerWearList.count());
+
+                List<String> innerWearActualItems = new ArrayList<>();
+                for (int i = 0; i < innerWearList.count(); i++) {
+                    String innerWearEachItemsText = innerWearList.nth(i).innerText();
+                    innerWearActualItems.add(innerWearEachItemsText);
+
+
+                }
+                    return innerWearActualItems;
+
+            }
+
+            public List<String> WomenLoungeAndActiveWearDetails() {
+
+                womenClothingLinkText().hover();
+                Locator loungeAndActiveWear = page.locator(Women_LaungeandActiveWear);
+                Locator loungeAndActiveWearList = loungeAndActiveWear.locator("a");
+                System.out.println("Lounge and Active Wear count is " + loungeAndActiveWearList.count());
+
+                List<String> loungeAndActiveWearActualItems = new ArrayList<>();
+                for (int i = 0; i < loungeAndActiveWearList.count(); i++) {
+                    String loungeAndActiveWearEachItemsText = loungeAndActiveWearList.nth(i).innerText();
+                    loungeAndActiveWearActualItems.add(loungeAndActiveWearEachItemsText);
+
+                }
+                return loungeAndActiveWearActualItems;
+            }
+
+
     }

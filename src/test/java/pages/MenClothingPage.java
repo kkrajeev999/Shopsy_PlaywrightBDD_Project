@@ -8,34 +8,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class WomenClothingPage {
+public class MenClothingPage {
     Page page;
-    private String Women_Clothing_heading_Locator = "a[href=\"/womens-clothing-online\"]";
-    private String Women_EthnicWear = "(//div[@class='css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by'])[1]";
-    private String Women_WesternWear = "(//div[@class='css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by'])[2]";
-    private String Women_WinterWear = "(//div[@class='css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by'])[3]";
-    private String Women_InnerWear = "(//div[@class='css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by'])[4]";
-    private String Women_LaungeandActiveWear = "(//div[@class='css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by'])[5]";
+    private String Men_Clothing_heading_Locator = "a[href='/mens-clothing-online']";
+    private String Men_EthnicWear = "(//div[@class=\"css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by\"])[1]";
+    private String Men_WesternWear = "(//div[@class=\"css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by\"])[2]";
+    private String Men_formerWear = "(//div[@class=\"css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by\"])[3]";
+    private String Men_InnerWear = "(//div[@class=\"css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by\"])[4]";
+    private String Men_LaungeandActiveWear = "(//div[@class=\"css-175oi2r r-1habvwh r-18u37iz r-1d7fvdj r-1mi0q7o r-m611by\"])[5]";
 
 
-    private Locator WomenClothingLink;
-    public WomenClothingPage(Page page) {
+    private Locator MenClothingLink;
+    public MenClothingPage(Page page) {
         this.page = page;
     }
 
-    public Locator womenClothingLinkText() {
-        WomenClothingLink = page.locator(Women_Clothing_heading_Locator);
-        String WomenClothingLinktext = WomenClothingLink.textContent();
-        System.out.println("Women Clothing heading link: " + WomenClothingLinktext);
-        return WomenClothingLink;
+    public Locator menClothingLinkText() {
+        MenClothingLink = page.locator(Men_Clothing_heading_Locator);
+        String menClothingLinktext = MenClothingLink.textContent();
+        System.out.println("Women Clothing heading link: " + menClothingLinktext);
+        return MenClothingLink;
 
     }
 
 
-    public List<String> WomenEthinicWearDetails() {
-        womenClothingLinkText().hover();
+    public List<String> MenEthinicWearDetails() {
+        menClothingLinkText().hover();
 
-        Locator ethnicWearLocator = page.locator(Women_EthnicWear);
+        Locator ethnicWearLocator = page.locator(Men_EthnicWear);
         Locator ethnicclothingItems = ethnicWearLocator.locator("a");
         System.out.println("ethnic wear count is " + ethnicclothingItems.count());
 
@@ -49,9 +49,9 @@ public class WomenClothingPage {
          return ethnicactualItems;
     }
 
-        public List<String> WomentWesternWearDetails() {
-            womenClothingLinkText().hover();
-            Locator westernWear = page.locator(Women_WesternWear);
+        public List<String> menWesternWearDetails() {
+            menClothingLinkText().hover();
+            Locator westernWear = page.locator(Men_WesternWear);
             Locator westernWearList = westernWear.locator("a");
             System.out.println("Western Wear count is " + westernWearList.count());
 
@@ -66,9 +66,9 @@ public class WomenClothingPage {
             return westernactualItems;
         }
 
-            public List<String> WomentWinterwearDetails(){
-                womenClothingLinkText().hover();
-                Locator winterWear = page.locator(Women_WinterWear);
+            public List<String> MenFormalWearDetails(){
+                menClothingLinkText().hover();
+                Locator winterWear = page.locator(Men_formerWear);
                 Locator winterWearList = winterWear.locator("a");
                 System.out.println("Winter Wear count is " + winterWearList.count());
 
@@ -80,10 +80,10 @@ public class WomenClothingPage {
                 return winterwearActualItems;
             }
 
-            public List<String> WomenInnerWearDetails() {
+            public List<String> MenInnerWearDetails() {
 
-                womenClothingLinkText().hover();
-                Locator innerWear = page.locator(Women_InnerWear);
+                menClothingLinkText().hover();
+                Locator innerWear = page.locator(Men_InnerWear);
                 Locator innerWearList = innerWear.locator("a");
                 System.out.println("Inner Wear count is " + innerWearList.count());
 
@@ -98,10 +98,10 @@ public class WomenClothingPage {
 
             }
 
-            public List<String> WomenLoungeAndActiveWearDetails() {
+            public List<String> MenLoungeAndActiveWearDetails() {
 
-                womenClothingLinkText().hover();
-                Locator loungeAndActiveWear = page.locator(Women_LaungeandActiveWear);
+                menClothingLinkText().hover();
+                Locator loungeAndActiveWear = page.locator(Men_LaungeandActiveWear);
                 Locator loungeAndActiveWearList = loungeAndActiveWear.locator("a");
                 System.out.println("Lounge and Active Wear count is " + loungeAndActiveWearList.count());
 

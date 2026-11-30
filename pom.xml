@@ -28,6 +28,7 @@
     </dependency>
 
 
+
     <!-- Source: https://mvnrepository.com/artifact/com.aventstack/extentreports -->
     <dependency>
       <groupId>com.aventstack</groupId>
@@ -104,10 +105,12 @@
           <suiteXmlFiles>
             <suiteXmlFile>testng.xml</suiteXmlFile>
           </suiteXmlFiles>
+          <rerunFailingTestsCount>1</rerunFailingTestsCount>
         </configuration>
 
 
       </plugin>
+
     </plugins>
   </build>
 </project>

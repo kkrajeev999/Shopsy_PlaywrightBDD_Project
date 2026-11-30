@@ -11,6 +11,7 @@ target/
 *.iws
 *.iml
 *.ipr
+.idea/
 
 ### Eclipse ###
 .apt_generated
@@ -36,3 +37,18 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+
+### Playwright / Test Automation ###
+reports/
+screenshots/
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+
+### Logs ###
+*.log
+
+### Maven ###
+target/
