@@ -70,7 +70,7 @@ public class MenClothingSteps {
 
                     menClothingPage.menWesternWearDetails();
                     List<String> expectedMenWesternWearItems = List.of(
-                            "Jeansa",
+                            "Jeans",
                             "T-Shirts",
                             "Jackets",
                             "Sweatshirts",
@@ -94,7 +94,7 @@ public class MenClothingSteps {
 
                 menClothingPage.MenFormalWearDetails();
                 List<String> expectedMenFormalwearItems = List.of(
-                        "Shirtsa",
+                        "Shirts",
                         "Blazers",
                         "Waistcoats",
                         "Trousers",
